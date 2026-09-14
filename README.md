@@ -1,5 +1,7 @@
 # SentiChat
 
+**[Live demo →](https://suhaaschunduru.github.io/Sentichat/)** · no sign-up, no API key — it runs in demo mode out of the box.
+
 A chat interface that shows the emotional arc of a conversation while you have it.
 
 Every message is scored for sentiment and hung off a coloured rail down the left of
@@ -8,8 +10,40 @@ when it's even. Stacked together the rails form one continuous ribbon, so you ca
 scroll back and see exactly where the mood changed. A gauge in the sidebar tracks
 the running temperature of the whole conversation.
 
+![The sentiment ribbon running down a conversation that goes from good news to bad and back](docs/sentiment-ribbon.png)
+
 Everything lives in one file, [`Sentichat.html`](Sentichat.html). No build step, no
 server, no account.
+
+## Origin
+
+SentiChat began as a four-member university project at SRM University-AP
+(June–July 2025), supervised by Dr. Boyapati Prasanthi, with Yarra Khyatisree,
+Gadipudi Praneeth, Chunduru Suhas and Nandamuri Chetan Ram. That version was a
+PHP and MySQL web application: user registration and login against a MySQL
+database, plus a sentiment-aware chat page calling the OpenRouter API — it is
+documented in [`Project Report.pdf`](Project%20Report.pdf), which is committed here.
+
+This repository is my own later rewrite of the chat and sentiment layer as a
+single self-contained HTML file. The PHP/MySQL authentication backend from the
+original is **not** included here, and the sentiment scoring has been rewritten
+rather than ported. Treat the report as a record of the team project, and this
+code as individual follow-on work.
+
+## Screenshots
+
+**Why a message scored the way it did** — the breakdown shows every word that
+counted and what modified it. Here the negation rule flips `bad` to positive:
+
+![Scoring breakdown showing the word bad flipped by not, scoring plus one](docs/why-this-tone.png)
+
+**The tone gauge** — the running temperature of the conversation, cool to warm:
+
+![Sidebar tone gauge reading even plus one point zero](docs/tone-gauge.png)
+
+**The conversation arc** — a summary of how the tone moved across the exchange:
+
+![Conversation arc dialog showing overall tone, the cool-even-warm mix, warmest and coolest messages, and where the mood turned](docs/conversation-arc.png)
 
 ## Run it
 
@@ -106,3 +140,10 @@ a second implementation that could drift from it.
   [openrouter.ai/keys](https://openrouter.ai/keys), since it was committed in plain text.
 - [`Project Report.pdf`](Project%20Report.pdf) is the accompanying project report and
   describes the earlier version.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Chunduru Suhaas — covering the code in this repository.
+
+`Project Report.pdf` is excluded: it is the four-member team's work, included for
+reference, with rights reserved by its authors.
