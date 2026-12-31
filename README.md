@@ -167,20 +167,6 @@ gauge feels sluggish, lower it if a single message dominates.
 The lexicon is deliberately small and readable. It is not a trained model, and it
 will miss sarcasm, idiom, and context.
 
-## Layout of the file
-
-| Section | What's in it |
-|---|---|
-| `<style>` | Design tokens, then components top-down. Both themes are defined as token sets. |
-| `1. store` | Settings and conversations persist to `localStorage`. With a key set, recent messages are sent to OpenRouter. |
-| `2. sentiment` | The lexicon and `scoreDetail()` / `toneOf()` / `conversationTone()`. |
-| `3. rendering` | Message nodes, action bars, the ribbon, the gauge, the character list. |
-| `4. reply` | OpenRouter request (streaming and not), and the local demo responder. |
-
-`scoreDetail()` returns both the score and the list of hits behind it, which is what
-the "why this tone?" panel renders — the explanation is the scorer's own output, not
-a second implementation that could drift from it.
-
 ## Licence
 
 [MIT](LICENSE) © 2026 Chunduru Suhaas — covering the code in this repository.
