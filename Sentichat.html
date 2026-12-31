@@ -409,7 +409,7 @@ dialog::backdrop { background: rgba(13,12,18,.45); backdrop-filter: blur(3px); }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
 
-  /* Two rows: identity + readout + tools on top, character chips beneath. */
+  /* Two rows: identity + readout + tools on top, persona chips beneath. */
   .sidebar {
     display: grid; gap: 10px 12px; align-items: center;
     grid-template-columns: 1fr auto auto;
@@ -459,23 +459,23 @@ dialog::backdrop { background: rgba(13,12,18,.45); backdrop-filter: blur(3px); }
       <p id="accountLink" hidden><a href="homepage.php">Your account</a></p>
     </div>
 
-    <div class="section-label"><span class="mono">Characters</span></div>
+    <div class="section-label"><span class="mono">Personas</span></div>
 
     <div class="people">
-      <ul id="personaList" aria-label="Characters"></ul>
+      <ul id="personaList" aria-label="Personas"></ul>
       <button class="ghost-btn" id="addPersonaBtn">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        New character
+        New persona
       </button>
     </div>
 
     <!-- readout: the running temperature of this conversation -->
     <div class="gauge">
       <div class="gauge-head">
-        <span class="mono">Tone</span>
+        <span class="mono">Mood</span>
         <span class="gauge-value" id="gaugeValue">even · 0.0</span>
       </div>
-      <div class="gauge-track" role="meter" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" aria-label="Conversation tone" id="gaugeTrack">
+      <div class="gauge-track" role="meter" aria-valuemin="-10" aria-valuemax="10" aria-valuenow="0" aria-label="Conversation mood" id="gaugeTrack">
         <div class="gauge-needle" id="gaugeNeedle" style="left:50%"></div>
       </div>
       <div class="gauge-scale"><span class="mono">cool</span><span class="mono">warm</span></div>
@@ -580,11 +580,11 @@ dialog::backdrop { background: rgba(13,12,18,.45); backdrop-filter: blur(3px); }
   </form>
 </dialog>
 
-<!-- ===================== character editor ===================== -->
+<!-- ===================== persona editor ===================== -->
 <dialog id="personaDlg">
   <form method="dialog">
     <div class="dlg-head">
-      <h3 id="personaDlgTitle">New character</h3>
+      <h3 id="personaDlgTitle">New persona</h3>
       <p>Give them a name and describe how they talk. That description becomes the system prompt.</p>
     </div>
     <div class="dlg-body">
@@ -603,7 +603,7 @@ dialog::backdrop { background: rgba(13,12,18,.45); backdrop-filter: blur(3px); }
     </div>
     <div class="dlg-foot">
       <button class="btn" value="cancel" type="submit" formnovalidate>Cancel</button>
-      <button class="btn primary" value="save" type="submit">Save character</button>
+      <button class="btn primary" value="save" type="submit">Save persona</button>
     </div>
   </form>
 </dialog>
@@ -1097,7 +1097,7 @@ async function regenerate(message) {
 /* ------------------------------------------------------------------ 4. reply */
 
 /**
- * Real replies. Sends recent history so the character remembers the conversation.
+ * Real replies. Sends recent history so the persona remembers the conversation.
  * When `onDelta` is supplied the response is streamed and onDelta receives the
  * text accumulated so far.
  */
@@ -1183,7 +1183,7 @@ let editingId = null;
 
 function openPersonaDialog(existing) {
   editingId = existing?.id || null;
-  $('personaDlgTitle').textContent = existing ? `Edit ${existing.name}` : 'New character';
+  $('personaDlgTitle').textContent = existing ? `Edit ${existing.name}` : 'New persona';
   $('pName').value   = existing?.name || '';
   $('pBlurb').value  = existing?.blurb || '';
   $('pPrompt').value = existing?.prompt || '';
@@ -1410,7 +1410,7 @@ el.themeBtn.addEventListener('click', () => {
 });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(theme));
 
-// Cmd/Ctrl + 1-9 jumps straight to a character.
+// Cmd/Ctrl + 1-9 jumps straight to a persona.
 addEventListener('keydown', e => {
   if (!(e.metaKey || e.ctrlKey) || !/^[1-9]$/.test(e.key)) return;
   const target = personas[Number(e.key) - 1];
@@ -1419,7 +1419,7 @@ addEventListener('keydown', e => {
   selectPersona(target.id);
 });
 
-// Arrow-key navigation through the character list.
+// Arrow-key navigation through the persona list.
 el.personaList.addEventListener('keydown', e => {
   if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
   const buttons = [...el.personaList.querySelectorAll('.person')];
