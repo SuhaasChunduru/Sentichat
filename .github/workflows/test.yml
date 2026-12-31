@@ -15,7 +15,7 @@ jobs:
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
         ports: ["3306:3306"]
-        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-retries=20
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-retries=20
     steps:
       - uses: actions/checkout@v4
       - run: node --test tests/chat.test.mjs
@@ -29,4 +29,4 @@ jobs:
       - name: Passwords are stored as bcrypt hashes
         run: test "$(mysql -h 127.0.0.1 -u root -N login -e "SELECT COUNT(*) > 0 AND SUM(password NOT LIKE '\$2y\$%') = 0 FROM users")" = 1
       - if: always()
-        run: cat php.log
+        run: cat php.log || true
