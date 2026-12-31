@@ -1,0 +1,32 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports: ["3306:3306"]
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/chat.test.mjs
+      - run: find server -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: mysql -h 127.0.0.1 -u root < server/schema.sql
+      - name: Auth flow against real PHP and MySQL
+        run: |
+          php -S 127.0.0.1:8000 -t server > php.log 2>&1 &
+          curl -s --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8000/
+          node --test tests/auth.test.mjs
+      - name: Passwords are stored as bcrypt hashes
+        run: test "$(mysql -h 127.0.0.1 -u root -N login -e "SELECT COUNT(*) > 0 AND SUM(password NOT LIKE '\$2y\$%') = 0 FROM users")" = 1
+      - if: always()
+        run: cat php.log

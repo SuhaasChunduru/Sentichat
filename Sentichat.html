@@ -456,6 +456,7 @@ dialog::backdrop { background: rgba(13,12,18,.45); backdrop-filter: blur(3px); }
     <div class="brand">
       <h1>Senti<em>Chat</em></h1>
       <p>Chat that shows its feelings.</p>
+      <p id="accountLink" hidden><a href="homepage.php">Your account</a></p>
     </div>
 
     <div class="section-label"><span class="mono">Characters</span></div>
@@ -614,7 +615,7 @@ dialog::backdrop { background: rgba(13,12,18,.45); backdrop-filter: blur(3px); }
    SentiChat
    ----------------------------------------------------------------------------
    Four moving parts, in order:
-     1. store      — everything persists to localStorage, nothing to a server
+     1. store      — settings and conversations persist to localStorage
      2. sentiment  — a small lexicon scorer with negation handling
      3. render     — messages, the sentiment ribbon, the tone gauge
      4. reply      — OpenRouter if a key is set, otherwise a local demo responder
@@ -622,7 +623,11 @@ dialog::backdrop { background: rgba(13,12,18,.45); backdrop-filter: blur(3px); }
 
 /* ---------------------------------------------------------------- 1. store */
 
-const NS = 'sentichat.v2.';
+// Set by server/chat.php when signed in; absent in the static version.
+// Each account gets its own namespace, so people sharing a browser don't see
+// each other's conversations or API key in the app.
+const USER = window.SENTICHAT_USER || null;
+const NS = USER ? `sentichat.v2.u${USER.id}.` : 'sentichat.v2.';
 const store = {
   get(key, fallback) {
     try { const raw = localStorage.getItem(NS + key); return raw === null ? fallback : JSON.parse(raw); }
@@ -1426,6 +1431,7 @@ el.personaList.addEventListener('keydown', e => {
 
 /* --------------------------------------------------------------------- boot */
 
+$('accountLink').hidden = !USER;
 applyTheme(theme);
 renderPersonas();
 renderHeader();

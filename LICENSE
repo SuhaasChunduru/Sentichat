@@ -23,6 +23,6 @@ SOFTWARE.
 ---
 
 Scope note: this licence covers the software in this repository (Sentichat.html,
-index.html, and the contents of docs/). It does not cover "Project Report.pdf",
+index.html, and the contents of server/, tests/, .github/ and docs/). It does not cover "Project Report.pdf",
 which is the work of the four-member project team named in that document and is
 included here for reference only, with all rights reserved by its authors.
